@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Prueba Ana Sofía</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; background-color: #fdf2f2; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        
+        #btn-musica {
+            position: fixed; bottom: 20px; right: 20px; z-index: 10000;
+            background: #720e1d; color: white; border: none; border-radius: 50%;
+            width: 50px; height: 50px; cursor: pointer; display: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-size: 20px;
+        }
+
+        #capa-sobre {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #fdf2f2; display: flex; justify-content: center;
+            align-items: center; z-index: 9999; transition: 1s all ease;
+        }
+
+        .sobre {
+            position: relative; width: 300px; height: 200px;
+            background-color: #720e1d; cursor: pointer; border-radius: 5px;
+        }
+
+        .sobre::before {
+            content: ""; position: absolute; top: 0; left: 0;
+            border-left: 150px solid transparent; border-right: 150px solid transparent;
+            border-top: 110px solid #a01528; transition: 0.6s transform;
+            transform-origin: top; z-index: 2;
+        }
+
+        .abierto::before { transform: rotateX(180deg); }
+
+        .texto-sobre {
+            position: absolute; width: 100%; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); color: white; text-align: center;
+            font-family: 'Great Vibes', cursive; font-size: 28px; z-index: 10;
+        }
+
+        #miTarjeta {
+            display: none; width: 100%; max-width: 420px; margin: 0 auto;
+            background: white; text-align: center; padding-bottom: 50px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        .foto-espacio { width: 100%; height: 450px; background: #eee; border-bottom: 5px solid #720e1d; }
+        .foto-espacio img { width: 100%; height: 100%; object-fit: cover; }
+        .fuente-elegante { font-family: 'Great Vibes', cursive; color: #720e1d; font-size: 50px; margin: 15px 0; }
+        .contador { background: #720e1d; color: white; display: flex; justify-content: space-around; padding: 20px 10px; margin: 30px 0; }
+        .cifra { font-size: 25px; font-weight: 600; display: block; }
+        .boton-whatsapp { display: inline-block; background: #25D366; color: white; padding: 15px 30px; text-decoration: none; border-radius: 50px; font-weight: 600; margin-top: 10px;}
+    </style>
+</head>
+<body>
+
+    <audio id="musica" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="btn-musica" onclick="toggleMusica()">🎵</button>
+
+    <div id="capa-sobre" onclick="abrirTodo()">
+        <div class="sobre" id="elSobre">
+            <div class="texto-sobre">Toca para abrir...</div>
+        </div>
+    </div>
+
+    <div id="miTarjeta">
+        <div class="foto-espacio">
+            <img src="Quinceañera Prueba.JPG" alt="Ana Sofía">
+        </div>
+
+        <div style="padding: 20px;">
+            <p class="fuente-elegante" style="font-size: 26px;">Invitación para:</p>
+            <h1 class="fuente-elegante">Edwin Calderon</h1>
+            <p><b>Y Familia</b></p>
+        </div>
+
+        <div class="contador" id="reloj-activo">
+            <div><span class="cifra" id="d">00</span>Días</div>
+            <div><span class="cifra" id="h">00</span>Hrs</div>
+            <div><span class="cifra" id="m">00</span>Min</div>
+            <div><span class="cifra" id="s">00</span>Seg</div>
+        </div>
+
+        <div style="padding: 20px;">
+            <h2 style="color: #720e1d;">VIERNES 20 FEBRERO 2026</h2>
+            <p><b>Gran Mercado Bolivariano La Hoyada</b></p>
+            <p>Pasillo Falcón - 18:00 hrs</p>
+            <br>
+            <a href="https://wa.me/584125781058?text=Hola!%20Confirmo%20asistencia%20a%20la%20prueba" class="boton-whatsapp">CONFIRMAR ASISTENCIA</a>
+        </div>
+    </div>
+
+    <script>
+        var audio = document.getElementById('musica');
+
+        function abrirTodo() {
+            // Intento forzado de reproducción
+            audio.play().then(() => {
+                console.log("Música iniciada");
+            }).catch(error => {
+                console.log("Bloqueo de navegador, se requiere toque en botón 🎵");
+            });
+
+            document.getElementById('elSobre').classList.add('abierto');
+            document.getElementById('btn-musica').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('capa-sobre').style.opacity = '0';
+                setTimeout(() => { 
+                    document.getElementById('capa-sobre').style.display = 'none';
+                    document.getElementById('miTarjeta').style.display = 'block';
+                }, 1000);
+            }, 700);
+        }
+
+        function toggleMusica() {
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+
+        const fin = new Date("Feb 20, 2026 18:00:00").getTime();
+        setInterval(function() {
+            const ahora = new Date().getTime();
+            const d = fin - ahora;
+            if (d > 0) {
+                document.getElementById("d").innerText = Math.floor(d / (1000 * 60 * 60 * 24));
+                document.getElementById("h").innerText = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("m").innerText = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("s").innerText = Math.floor((d % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
